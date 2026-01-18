@@ -9,12 +9,14 @@ const tracer = trace.getTracer('vibe-frontend');
 export function logNetworkRequest(
   method: string,
   url: string,
-  body?: unknown
+  body?: unknown,
+  headers?: Record<string, string>
 ): void {
   logger.info(`HTTP Request: ${method} ${url}`, {
     'http.method': method,
     'http.url': url,
     'http.request.body': body ? JSON.stringify(body) : undefined,
+    'http.request.headers': headers ? JSON.stringify(headers) : undefined,
   });
 }
 
@@ -26,7 +28,8 @@ export function logNetworkResponse(
   url: string,
   status: number,
   data?: unknown,
-  duration?: number
+  duration?: number,
+  headers?: Record<string, string>
 ): void {
   const severity = status >= 400 ? 'error' : 'info';
   const logFn = severity === 'error' ? logger.error : logger.info;
@@ -37,6 +40,7 @@ export function logNetworkResponse(
     'http.status_code': status,
     'http.response.body': data ? JSON.stringify(data) : undefined,
     'http.duration_ms': duration,
+    'http.response.headers': headers ? JSON.stringify(headers) : undefined,
   });
 }
 

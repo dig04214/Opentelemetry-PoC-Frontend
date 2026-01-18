@@ -26,22 +26,31 @@ export async function fetchClient<T = unknown>(
   const startTime = Date.now();
 
   try {
+    // Request 헤더 추출
+    const requestHeaders: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...(fetchOptions.headers as Record<string, string>),
+    };
+
     // 요청 로그
-    logNetworkRequest(method, url, fetchOptions.body);
+    logNetworkRequest(method, url, fetchOptions.body, requestHeaders);
 
     const response = await fetch(url, {
       ...fetchOptions,
-      headers: {
-        'Content-Type': 'application/json',
-        ...fetchOptions.headers,
-      },
+      headers: requestHeaders,
     });
 
     const duration = Date.now() - startTime;
     const data = await response.json().catch(() => null);
 
+    // Response 헤더 추출
+    const responseHeaders: Record<string, string> = {};
+    response.headers.forEach((value, key) => {
+      responseHeaders[key] = value;
+    });
+
     // 응답 로그
-    logNetworkResponse(method, url, response.status, data, duration);
+    logNetworkResponse(method, url, response.status, data, duration, responseHeaders);
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);

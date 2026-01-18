@@ -22,10 +22,22 @@ axiosClient.interceptors.request.use(
     config.headers.set('X-Request-ID', requestId);
     requestStartTimes.set(requestId, Date.now());
 
+    // Request 헤더 추출
+    const requestHeaders: Record<string, string> = {};
+    if (config.headers) {
+      Object.keys(config.headers).forEach((key) => {
+        const value = config.headers.get(key);
+        if (value) {
+          requestHeaders[key] = String(value);
+        }
+      });
+    }
+
     logNetworkRequest(
       config.method?.toUpperCase() || 'GET',
       config.url || '',
-      config.data
+      config.data,
+      requestHeaders
     );
 
     return config;
@@ -47,12 +59,21 @@ axiosClient.interceptors.response.use(
       requestStartTimes.delete(requestId);
     }
 
+    // Response 헤더 추출
+    const responseHeaders: Record<string, string> = {};
+    if (response.headers) {
+      Object.keys(response.headers).forEach((key) => {
+        responseHeaders[key] = String(response.headers[key]);
+      });
+    }
+
     logNetworkResponse(
       response.config.method?.toUpperCase() || 'GET',
       response.config.url || '',
       response.status,
       response.data,
-      duration
+      duration,
+      responseHeaders
     );
 
     return response;
@@ -69,12 +90,22 @@ axiosClient.interceptors.response.use(
       }
 
       const status = error.response?.status || 0;
+
+      // Response 헤더 추출 (에러 응답에도 헤더가 있을 수 있음)
+      const responseHeaders: Record<string, string> = {};
+      if (error.response?.headers) {
+        Object.keys(error.response.headers).forEach((key) => {
+          responseHeaders[key] = String(error.response!.headers[key]);
+        });
+      }
+
       logNetworkResponse(
         config.method?.toUpperCase() || 'GET',
         config.url || '',
         status,
         error.response?.data,
-        duration
+        duration,
+        responseHeaders
       );
     }
 
