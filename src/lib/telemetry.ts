@@ -28,22 +28,24 @@ const resource = defaultResource().merge(
 );
 
 // LoggerProvider 설정
+const logExporter = new OTLPLogExporter({
+  url: OTEL_ENDPOINT,
+  headers: {},
+});
+
 let loggerProvider: LoggerProvider;
 
 if (isDevelopment) {
-  // 개발 환경: 콘솔 출력
+  // 개발 환경: 콘솔 출력 + 백엔드 전송
   loggerProvider = new LoggerProvider({
     resource,
     processors: [
-      new BatchLogRecordProcessor(new ConsoleLogRecordExporter())
+      new BatchLogRecordProcessor(new ConsoleLogRecordExporter()),
+      new BatchLogRecordProcessor(logExporter)
     ],
   });
 } else {
-  // 프로덕션 환경: OTLP HTTP로 전송
-  const logExporter = new OTLPLogExporter({
-    url: OTEL_ENDPOINT,
-    headers: {},
-  });
+  // 프로덕션 환경: OTLP HTTP로만 전송
   loggerProvider = new LoggerProvider({
     resource,
     processors: [

@@ -13,11 +13,11 @@ export function TestDashboard() {
   const { count, increment } = useTestStore();
 
   // TanStack Query: 아이템 목록 조회
-  const { 
-    data: items, 
-    isLoading, 
-    isError, 
-    error 
+  const {
+    data: items,
+    isLoading,
+    isError,
+    error
   } = useQuery<Item[]>({
     queryKey: ['items'],
     queryFn: () => testApi.getItems(),
@@ -52,7 +52,7 @@ export function TestDashboard() {
       const response = await testApi.createItem({ name: 'New Test Item' });
       setAxiosResult(`✅ Created: ${response.data.name} (ID: ${response.data.id})`);
       setErrorMessage('');
-      
+
       // 아이템 목록 갱신
       queryClient.invalidateQueries({ queryKey: ['items'] });
     } catch (error) {
