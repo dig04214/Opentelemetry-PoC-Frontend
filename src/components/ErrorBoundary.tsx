@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
       error: null,
       errorInfo: null,
     });
-    
+
     logger.info('Error Boundary Reset', {
       'error.recovery': true,
     });
@@ -75,17 +75,17 @@ export class ErrorBoundary extends Component<Props, State> {
           <div className="bg-white rounded-lg shadow-lg p-8 max-w-2xl w-full">
             <div className="flex items-center mb-4">
               <div className="bg-red-100 rounded-full p-3 mr-4">
-                <svg 
-                  className="w-6 h-6 text-red-600" 
-                  fill="none" 
-                  stroke="currentColor" 
+                <svg
+                  className="w-6 h-6 text-red-600"
+                  fill="none"
+                  stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <path 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" 
-                    strokeWidth={2} 
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" 
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                   />
                 </svg>
               </div>
@@ -93,13 +93,13 @@ export class ErrorBoundary extends Component<Props, State> {
                 앗! 오류가 발생했습니다
               </h2>
             </div>
-            
+
             <div className="mb-6">
               <p className="text-gray-600 mb-4">
-                죄송합니다. 예상치 못한 오류가 발생했습니다. 
+                죄송합니다. 예상치 못한 오류가 발생했습니다.
                 이 오류는 자동으로 기록되었으며 개발팀이 확인할 예정입니다.
               </p>
-              
+
               {this.state.error && (
                 <div className="bg-gray-50 rounded p-4 mb-4">
                   <p className="font-mono text-sm text-red-600 mb-2">

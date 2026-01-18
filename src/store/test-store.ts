@@ -19,17 +19,17 @@ export const useTestStore = create<TestState>()(
     (set) => ({
       count: 0,
       items: [],
-      
+
       increment: () => set((state) => ({ count: state.count + 1 })),
-      
+
       decrement: () => set((state) => ({ count: state.count - 1 })),
-      
+
       reset: () => set({ count: 0 }),
-      
+
       setItems: (items: string[]) => set({ items }),
-      
-      addItem: (item: string) => set((state) => ({ 
-        items: [...state.items, item] 
+
+      addItem: (item: string) => set((state) => ({
+        items: [...state.items, item]
       })),
     }),
     'testStore'

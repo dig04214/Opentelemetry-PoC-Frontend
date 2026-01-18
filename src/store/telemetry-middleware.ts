@@ -23,13 +23,13 @@ const telemetryMiddlewareImpl: TelemetryMiddlewareImpl = (storeInitializer, stor
   return (set, get, store) => {
     const wrappedSet: typeof set = (...args) => {
       const prevState = get();
-      
+
       set(...args);
-      
+
       const nextState = get();
-      
+
       // 액션 타입 추출 (함수 이름 또는 'setState')
-      const actionType = typeof args[0] === 'function' 
+      const actionType = typeof args[0] === 'function'
         ? args[0].name || 'setState'
         : 'setState';
 

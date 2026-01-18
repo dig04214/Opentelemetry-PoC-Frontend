@@ -42,7 +42,7 @@ axiosClient.interceptors.response.use(
     const requestId = response.config.headers.get('X-Request-ID') as string;
     const startTime = requestStartTimes.get(requestId);
     const duration = startTime ? Date.now() - startTime : undefined;
-    
+
     if (requestId) {
       requestStartTimes.delete(requestId);
     }
@@ -63,7 +63,7 @@ axiosClient.interceptors.response.use(
       const requestId = config.headers?.get('X-Request-ID') as string;
       const startTime = requestStartTimes.get(requestId);
       const duration = startTime ? Date.now() - startTime : undefined;
-      
+
       if (requestId) {
         requestStartTimes.delete(requestId);
       }

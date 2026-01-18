@@ -14,7 +14,7 @@ export async function fetchClient<T = unknown>(
   options: FetchOptions = {}
 ): Promise<T> {
   const { params, ...fetchOptions } = options;
-  
+
   // URL 생성
   let url = `${API_URL}${endpoint}`;
   if (params) {

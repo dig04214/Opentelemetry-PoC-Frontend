@@ -13,7 +13,7 @@ export function setupGlobalErrorHandlers(): void {
       'error.column': colno,
       'error.message': String(message),
     });
-    
+
     logger.error(`Uncaught Error: ${message}`, {
       source,
       lineno,
@@ -28,7 +28,7 @@ export function setupGlobalErrorHandlers(): void {
   // window.onunhandledrejection: 처리되지 않은 Promise rejection 캐치
   window.onunhandledrejection = (event) => {
     const reason = event.reason;
-    
+
     logError('Unhandled Promise Rejection', reason instanceof Error ? reason : new Error(String(reason)), {
       'promise.rejection': true,
       'promise.reason': String(reason),
