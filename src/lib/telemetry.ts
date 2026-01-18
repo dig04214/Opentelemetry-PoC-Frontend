@@ -1,5 +1,5 @@
 import { LoggerProvider, BatchLogRecordProcessor, ConsoleLogRecordExporter } from '@opentelemetry/sdk-logs';
-import { Resource } from '@opentelemetry/resources';
+import { resourceFromAttributes, defaultResource } from '@opentelemetry/resources';
 import { OTLPLogExporter } from '@opentelemetry/exporter-logs-otlp-http';
 import { logs, SeverityNumber } from '@opentelemetry/api-logs';
 import { WebTracerProvider, BatchSpanProcessor } from '@opentelemetry/sdk-trace-web';
@@ -18,8 +18,8 @@ const SERVICE_VERSION = import.meta.env.VITE_SERVICE_VERSION || '1.0.0';
 const isDevelopment = ENV === 'development';
 
 // Resource 설정
-const resource = Resource.default().merge(
-  new Resource({
+const resource = defaultResource().merge(
+  resourceFromAttributes({
     'service.name': SERVICE_NAME,
     'service.version': SERVICE_VERSION,
     'deployment.environment': ENV,
