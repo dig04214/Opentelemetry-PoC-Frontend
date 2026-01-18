@@ -30,7 +30,7 @@ export function logNetworkResponse(
 ): void {
   const severity = status >= 400 ? 'error' : 'info';
   const logFn = severity === 'error' ? logger.error : logger.info;
-  
+
   logFn(`HTTP Response: ${method} ${url} - ${status}`, {
     'http.method': method,
     'http.url': url,
@@ -49,7 +49,7 @@ export function logError(
   context?: Record<string, unknown>
 ): void {
   const errorObj = error instanceof Error ? error : new Error(String(error));
-  
+
   logger.error(message, {
     'error.type': errorObj.name,
     'error.message': errorObj.message,

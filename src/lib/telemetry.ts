@@ -59,7 +59,7 @@ const traceExporter = new OTLPTraceExporter({
   url: OTEL_ENDPOINT.replace('/logs', '/traces'),
 });
 
-const tracerProvider = new WebTracerProvider({ 
+const tracerProvider = new WebTracerProvider({
   resource,
   spanProcessors: [new BatchSpanProcessor(traceExporter)],
 });
